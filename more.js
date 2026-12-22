@@ -7,10 +7,10 @@ const $=s=>document.querySelector(s), el=(t,c,h)=>{ const e=document.createEleme
 /* ---------- on people ---------- */
 // every choice: what the line says, then the clip and the photos. A photo is [file, what it shows, which part to keep in view]
 const WEAR={
-  pendant:{ her:['שרשרת זהב דקה על משי. התליון נעצר בדיוק מעל הלב.',['pendant-her-close','מקרוב, על החולצה','50% 50%'],['film-her','ליד החלון','32% 50%']],
-            him:['אותו תליון על סריג כחול, עם שרשרת ארוכה יותר.',['pendant-him-close','מקרוב, על הסריג','50% 50%'],['film-him','בסמטה, בין ערביים','66% 50%']] },
-  bracelet:{ her:['אותו עיצוב, קטן יותר, תלוי על שרשרת יד.',['bracelet-her','על פרק היד','50% 50%'],['bracelet-her-close','מקרוב','50% 50%'],['film-book','מעל ספר פתוח','62% 50%']],
-             him:['אותו עיצוב על רצועת עור קלועה.',['bracelet-him','על פרק היד','50% 50%'],['bracelet-him-close','מקרוב','50% 50%'],['film-cuff','מתחת לשרוול לבן','64% 50%']] } };
+  pendant:{ her:['במידה האמיתית: תליון של 20 מ״מ על שרשרת של מילימטר אחד. הוא נעצר בדיוק מעל הלב.',['pendant-her-close','מקרוב, על החולצה','50% 50%'],['film-her','ליד החלון','34% 50%']],
+            him:['אותו תליון ובאותה מידה, 20 מ״מ, על שרשרת ארוכה יותר.',['pendant-him-close','מקרוב, על הסריג','50% 50%'],['film-him','בסמטה, בין ערביים','70% 50%']] },
+  bracelet:{ her:['אותו עיצוב ב־12 מ״מ, על שרשרת יד דקה.',['bracelet-her','הצמיד כולו','50% 50%'],['bracelet-her-close','מקרוב','50% 50%'],['film-book','מעל ספר פתוח','58% 50%']],
+             him:['אותו עיצוב ב־12 מ״מ, על חוט עור קלוע של 3 מ״מ.',['bracelet-him','הצמיד כולו','50% 50%'],['bracelet-him-close','מקרוב','50% 50%'],['film-cuff','מתחת לשרוול לבן','46% 50%']] } };
 const pick={what:'pendant',whom:'her',shot:0}, who=$('.who'), box=$('.wear'); let seen=false;
 const radios=(id,opts)=>opts.forEach(([v,t])=>{ const b=el('button','',t); b.type='button'; b.setAttribute('role','radio'); b.dataset.v=v; b.onclick=()=>{ pick[id]=v; pick.shot=0; wear(); };
   b.onkeydown=e=>{ if(/^Arrow/.test(e.key)){ e.preventDefault(); const o=b.nextElementSibling||b.previousElementSibling; o.focus(); o.click(); } }; $('#'+id).append(b); });
@@ -35,7 +35,7 @@ new IntersectionObserver(([e])=>{ const v=who.querySelector('video'); if(e.isInt
 
 /* ---------- the print: the real parts, laid out as they lie on the plate ---------- */
 const PIN='את שני החצאים מחברים עם חתיכות חוט הדפסה של 1.75 מ״מ שנכנסות לחורים, וטיפת דבק.';
-const PLATE=[ {t:'לענידה',lh:.08,f:[['מה מקבלים','תליון 52 מ״מ ותליון לצמיד, 32 מ״מ'],['זמן','שעה ורבע'],['חומר','5 גרם זהב, 2 גרם לבן']],last:'משחילים שרשרת או חוט של עד 2 מ״מ בטבעת, ועונדים.'},
+const PLATE=[ {t:'לענידה, מוגדל',lh:.08,f:[['מה מקבלים','תליון 52 מ״מ ותליון לצמיד, 32 מ״מ'],['זמן','שעה ורבע'],['חומר','5 גרם זהב, 2 גרם לבן']],last:'משחילים שרשרת או חוט של עד 2 מ״מ בטבעת, ועונדים.'},
   {t:'לתצוגה, 12 ס״מ',lh:.12,f:[['מה מקבלים','תליון גדול משני הצדדים, בשני חצאים'],['זמן','שלוש שעות וחצי'],['חומר','24 גרם זהב, 4 גרם לבן']],last:PIN},
   {t:'ערכת 7 7 0',lh:.12,f:[['מה מקבלים','שתי ספרות 7 והמוח, כל חלק בשני חצאים'],['זמן','שעה ו־50 דקות'],['חומר','12 גרם זהב, 2 גרם לבן']],last:PIN} ];
 const HOW=['פותחים את הקובץ ב־Bambu Studio ומתאימים צבעים לגלילים: 1 זהב, 2 לבן.','משטח Textured PEI, ודלת או מכסה פתוחים, כי זה PLA.','בלי תמיכות. כל חלק שוכב על הצד השטוח שלו.'];
